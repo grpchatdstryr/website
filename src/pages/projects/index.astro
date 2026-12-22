@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Tags from '../../components/Tags.astro';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const more = [
+  { name: 'Trumpet Central', url: 'https://trumpetcentral.org', line: 'Free trumpet lessons, practice tips and gear advice.' },
+  { name: 'Linux setup', url: 'https://github.com/grpchatdstryr/linux-setup-v2', line: 'How I set up a Linux machine, written down so I can do it again.' },
+  { name: 'Canvas best practices', url: 'https://capstone.nathanpatrick.net', line: 'My college capstone: a guide to the Canvas learning platform.' },
+];
+---
+<Page title="Projects" description="Things Nathan Patrick has built: Apartment Planner, Work Assistant, a self-hosted homelab and more.">
+  <h1>Projects</h1>
+  <div class="block">
+    {projects.map(({ id, data: d }, i) => (
+      <article class="card">
+        <a href={`/projects/${id}/`} tabindex="-1" aria-hidden="true"><img src={d.image} alt="" width={d.width} height={d.height} loading={i ? 'lazy' : 'eager'} /></a>
+        <h2><a href={`/projects/${id}/`}>{d.title}</a></h2>
+        <p>{d.line}</p>
+        <Tags ids={d.tags} />
+      </article>
+    ))}
+  </div>
+  <section class="block">
+    <h2 id="smaller-things">Smaller things</h2>
+    <ul class="rows">{more.map((m) => <li><h3><a href={m.url}>{m.name}</a></h3><p class="dim">{m.line}</p></li>)}</ul>
+  </section>
+</Page>

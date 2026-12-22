@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Cert from '../components/Cert.astro';
+const certs = (await getCollection('certs')).sort((a, b) => a.data.order - b.data.order);
+---
+<Page title="Certifications" description="Nathan Patrick's certifications from CompTIA, Microsoft and AWS, each with a link to verify it.">
+  <h1>Certifications</h1>
+  <p class="lead">Each one links to the issuer, so you can check it yourself.</p>
+  <ul class="rows block">{certs.map((cert) => <Cert cert={cert} />)}</ul>
+</Page>

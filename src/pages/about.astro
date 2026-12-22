@@ -1,0 +1,30 @@
+---
+import Music from '@lucide/astro/icons/keyboard-music';
+import Drone from '@lucide/astro/icons/drone';
+import Box from '@lucide/astro/icons/box';
+import Coffee from '@lucide/astro/icons/coffee';
+import Tent from '@lucide/astro/icons/tent';
+import Page from '../layouts/Page.astro';
+import { hobbies } from '../data/hobbies';
+const icons = { music: Music, drone: Drone, box: Box, coffee: Coffee, tent: Tent };
+---
+<Page title="About" description="Who Nathan Patrick is outside work: trumpet, piano, drones, 3D printing and hiking.">
+  <h1>About</h1>
+  <p class="lead">I live in Lynchburg, Virginia, and I learn best by building something, breaking it, and writing down how I fixed it.</p>
+  <section class="block">
+    <img class="wide" src="/img/ridge-selfie.webp" alt="Nathan on a rocky mountaintop at sunset, with ridgelines behind him" width="1400" height="715" />
+  </section>
+  <section class="block">
+    <h2 id="hobbies">Hobbies</h2>
+    {hobbies.map(({ icon, name, text }) => { const Icon = icons[icon]; return <div class="hobby"><Icon size={20} aria-hidden="true" /><div><h3>{name}</h3><p class="dim">{text}</p></div></div>; })}
+    <div class="photos">
+      <img src="/img/drone-bridge.webp" alt="Drone photo of a steel railroad bridge crossing a rocky river, with the low sun behind it" width="900" height="506" loading="lazy" />
+      <img src="/img/mirror-sunset.webp" alt="A red sunset over a highway, framed in a car's side mirror" width="900" height="678" loading="lazy" />
+      <img src="/img/drone-ridge.webp" alt="Drone photo of a grassy mountain ridge in fall color" width="900" height="506" loading="lazy" />
+    </div>
+  </section>
+  <section class="block">
+    <h2 id="also-certified-in">Also certified in</h2>
+    <p>Driving a forklift (2022) and tickling rats (Purdue University, 2025). The second one is real.</p>
+  </section>
+</Page>

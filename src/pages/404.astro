@@ -1,0 +1,13 @@
+---
+import House from '@lucide/astro/icons/house';
+import SearchIcon from '@lucide/astro/icons/search';
+import Page from '../layouts/Page.astro';
+---
+<Page title="Page not found" noindex>
+  <h1>Nothing here</h1>
+  <p class="lead">This page moved or never existed. Search for it, or start over from home.</p>
+  <div class="links">
+    <button class="btn" type="button" data-find hidden><SearchIcon size={16} aria-hidden="true" />Search the site</button>
+    <a class="btn" href="/"><House size={16} aria-hidden="true" />Home</a>
+  </div>
+</Page>

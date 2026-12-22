@@ -1,0 +1,13 @@
+# the toolbox on the experience page. add a tool = add a word. id must be a tag from src/data/tags.ts
+- id: cybersecurity
+  tools: [Nmap, Nessus, Kali Linux, Microsoft 365 security]
+- id: cloud
+  tools: [Azure, Azure Kubernetes Service, Microsoft 365, Power BI, Power Apps, Cloudflare]
+- id: infrastructure
+  tools: [Windows Server, Active Directory, Dell PowerEdge, Proxmox, VMware ESXi, vCenter]
+- id: networking
+  tools: [Cisco IOS, OSPF, VLANs, Tailscale, AdGuard Home, Nginx Proxy Manager]
+- id: automation
+  tools: [Python, PowerShell, Bash, n8n, Ansible]
+- id: linux
+  tools: [Debian, Fedora, Arch, Docker, Grafana, Prometheus]

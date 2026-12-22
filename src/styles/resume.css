@@ -1,0 +1,21 @@
+@font-face { font-family: 'Atkinson Next'; src: url('/fonts/atkinson-next.woff2') format('woff2'); font-weight: 200 800; }
+@page { size: letter; margin: .5in .65in; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #1c1d1f; font: 10pt/1.38 'Atkinson Next', sans-serif; }
+main { max-width: 7.1in; margin: auto; }
+@media screen { main { padding: 2rem 1.25rem; } }
+h1 { font-size: 23pt; line-height: 1.1; margin: 0; }
+h2 { font-size: 12.5pt; color: #1d56b3; margin: 10pt 0 3pt; padding-bottom: 2pt; border-bottom: 1px solid #c9ced6; }
+h3 { font-size: 10pt; margin: 0; }
+p { margin: 0; }
+ul { margin: 2pt 0 0; padding-left: 14pt; }
+a { color: #1d56b3; text-decoration: none; }
+.contact { display: flex; flex-wrap: wrap; gap: 0 14pt; margin-top: 4pt; }
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12pt; }
+.entry + .entry { margin-top: 7pt; }
+.summary { margin-top: 7pt; }
+.tools { display: grid; grid-template-columns: 1.15in 1fr; gap: 1pt 8pt; margin: 0; }
+.tools dt { font-weight: 650; }
+.tools dd { margin: 0; }
+.todo { color: #8a5a00; }
+@media print { .todo { display: none; } }

@@ -1,0 +1,44 @@
+# newest cert? add a block. it shows on the home page and the certs page.
+# order: most important first
+- id: security-plus
+  order: 1
+  name: Security+
+  issuer: CompTIA
+  date: 2024-06
+  tags: [cybersecurity]
+  verify: https://www.credly.com/badges/a0286461-bc98-410d-a91f-07e6438a2a45/public_url
+- id: network-plus
+  order: 2
+  name: Network+
+  issuer: CompTIA
+  date: 2024-08
+  tags: [networking]
+  verify: https://www.credly.com/badges/5639e4be-c6e4-462d-b8b4-45fa4171c75e/public_url
+- id: security-compliance-identity
+  order: 3
+  name: Security, Compliance, and Identity Fundamentals
+  issuer: Microsoft
+  date: 2025-10
+  tags: [cybersecurity, cloud]
+  verify: https://learn.microsoft.com/api/credentials/share/en-us/nathanpatrick/D3B5FD823EC3DDB0?sharingId=CCD55D8CB947BFA6
+- id: azure-fundamentals
+  order: 4
+  name: Azure Fundamentals
+  issuer: Microsoft
+  date: 2024-06
+  tags: [cloud]
+  verify: https://learn.microsoft.com/api/credentials/share/en-us/nathanpatrick/631453BDF4CD9F8B?sharingId=CCD55D8CB947BFA6
+- id: microsoft-365-fundamentals
+  order: 5
+  name: 365 Fundamentals
+  issuer: Microsoft
+  date: 2024-07
+  tags: [cloud]
+  verify: https://learn.microsoft.com/api/credentials/share/en-us/nathanpatrick/FB4AB0CCA4A1D29F?sharingId=CCD55D8CB947BFA6
+- id: aws-cloud-practitioner
+  order: 6
+  name: Certified Cloud Practitioner
+  issuer: AWS
+  date: 2024-06
+  tags: [cloud]
+  verify: https://www.credly.com/badges/8d5dc4e4-feef-452a-8c32-a69b5ea414a6/public_url

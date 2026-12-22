@@ -1,0 +1,19 @@
+{
+  "name": "nathanpatrick-net",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro build && node scripts/check.mjs",
+    "prelaunch": "astro build && node scripts/check.mjs --strict",
+    "preview:artifact": "astro build && node scripts/artifact.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@lucide/astro": "^1.95.0",
+    "astro": "^7.5.3"
+  },
+  "overrides": { "css-what": "8.1.0" }
+}

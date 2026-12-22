@@ -1,0 +1,18 @@
+---
+import { render } from 'astro:content';
+import Briefcase from '@lucide/astro/icons/briefcase';
+import Tags from './Tags.astro';
+const { job } = Astro.props;
+const { Content } = await render(job);
+const d = job.data;
+---
+<article class="job">
+  <header>
+    <h3 class="ico"><Briefcase size={16} aria-hidden="true" /><span>{d.title}</span></h3>
+    <span>{d.start ?? <b class="todo" data-todo>start date?</b>} to {d.end === "Present" ? "now" : d.end}</span>
+  </header>
+  <p class="co"><a href={d.url}>{d.company}</a>, {d.place}</p>
+  <Content />
+  {d.todo && <p class="todo" data-todo>{d.todo}</p>}
+  <Tags ids={d.tags} />
+</article>

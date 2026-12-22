@@ -1,0 +1,50 @@
+---
+// this page is the source of the pdf. see README: "update the resume"
+import { getCollection, render } from 'astro:content';
+import { site } from '../data/site';
+import { tagIds, tags, type TagId } from '../data/tags';
+import '../styles/resume.css';
+const jobs = (await getCollection('jobs')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(jobs.map(async (job) => ({ d: job.data, Content: (await render(job)).Content })));
+const certs = (await getCollection('certs')).sort((a, b) => a.data.order - b.data.order);
+const tools = (await getCollection('tools')).sort((a, b) => tagIds.indexOf(a.id as TagId) - tagIds.indexOf(b.id as TagId));
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nathan Patrick resume</title><meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main>
+      <h1>Nathan Patrick</h1>
+      <p class="contact"><span>Lynchburg, Virginia</span><a href="https://nathanpatrick.net">nathanpatrick.net</a><a href={site.linkedin}>linkedin.com/in/about-nathan-patrick</a><a href={site.github}>github.com/grpchatdstryr</a></p>
+      <p class="summary">Cybersecurity engineer with {certs.length} CompTIA, Microsoft and AWS certifications, and hands-on work in servers, networking, Linux and cloud.</p>
+      <h2>Experience</h2>
+      {rendered.map(({ d, Content }) => (
+        <div class="entry">
+          <div class="row"><h3>{d.title}, {d.company}</h3><span>{d.start ? `${d.start} to ` : <span class="todo" data-todo>start date? </span>}{d.end}</span></div>
+          <Content />
+          {d.todo && <p class="todo" data-todo>{d.todo}</p>}
+        </div>
+      ))}
+      <h2>Education</h2>
+      <div class="row"><h3>B.S. in Information Technology, Liberty University</h3><span>May 2025</span></div>
+      <p>Data networking and security, minor in information security. Summa cum laude, 3.85 GPA.</p>
+      <h2>Certifications</h2>
+      <p>{certs.map((c) => `${c.data.issuer} ${c.data.name}`).join('; ')}</p>
+      <h2>Projects</h2>
+      <ul>{projects.map((p) => <li><strong>{p.data.title}.</strong> {p.data.line}</li>)}</ul>
+      <h2>Tools</h2>
+      <dl class="tools">{tools.map((t) => <><dt>{tags[t.id as TagId].label}</dt><dd>{t.data.tools.join(', ')}</dd></>)}</dl>
+      <h2>Security teams and teaching</h2>
+      <ul>
+        <li>Founding member, Liberty University CyberForce team. Blue team, Hack the Building.</li>
+        <li>CyberPatriot mentor. Red team operator, GenCyber summer camp.</li>
+        <li>Eagle Scout.</li>
+      </ul>
+    </main>
+  </body>
+</html>

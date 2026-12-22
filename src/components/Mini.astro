@@ -1,0 +1,12 @@
+---
+import Thumb from './Thumb.astro';
+const { project } = Astro.props;
+const { title, line } = project.data;
+---
+<li class="mini">
+  <Thumb project={project} />
+  <div>
+    <h3><a href={`/projects/${project.id}/`}>{title}</a></h3>
+    <p class="dim">{line}</p>
+  </div>
+</li>

@@ -1,0 +1,11 @@
+---
+import SearchIcon from '@lucide/astro/icons/search';
+---
+<button class="find" type="button" data-find aria-label="Search" hidden><SearchIcon size={16} aria-hidden="true" /><span>Search</span><kbd aria-hidden="true">/</kbd></button>
+<dialog class="search" aria-label="Search this site">
+  <label class="field"><SearchIcon size={18} aria-hidden="true" /><span class="skip">Search</span>
+    <input id="search-box" type="search" placeholder="Search projects, tools, certs" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list" />
+  </label>
+  <ul id="search-results" role="listbox" aria-label="Results"></ul>
+  <p class="none dim" role="status" hidden></p>
+</dialog>

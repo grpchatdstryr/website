@@ -1,0 +1,18 @@
+---
+import Check from '@lucide/astro/icons/check';
+import Copy from '@lucide/astro/icons/copy';
+import Mail from '@lucide/astro/icons/mail';
+import { site } from '../data/site';
+const { main = false } = Astro.props;
+---
+<div>
+  <button class:list={['btn', { main }]} type="button" data-reach data-user={site.emailUser} data-domain={site.emailDomain}>
+    <Mail size={18} aria-hidden="true" />Get in contact
+  </button>
+  <div class="reach" hidden>
+    <a href="/about/">Email</a>
+    <button class="btn copy" type="button" data-copy><Copy size={16} aria-hidden="true" class="no" /><Check size={16} aria-hidden="true" class="yes" /><span aria-live="polite">Copy</span></button>
+    {!site.emailReady && <span class="todo" data-todo>This address is not set up yet</span>}
+  </div>
+  <noscript>Email {site.emailUser} at {site.emailDomain.replace('.', ' dot ')}</noscript>
+</div>

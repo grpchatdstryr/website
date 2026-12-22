@@ -1,0 +1,10 @@
+---
+import BadgeCheck from '@lucide/astro/icons/badge-check';
+import { when } from '../data/when';
+const { cert } = Astro.props;
+---
+<li class="cert">
+  <p class="ico name"><BadgeCheck size={16} aria-hidden="true" /><span>{cert.data.issuer} {cert.data.name}</span></p>
+  <span class="dim when">{when(cert.data.date)}</span>
+  <a href={cert.data.verify}>Verify<span class="skip"> {cert.data.name}</span></a>
+</li>

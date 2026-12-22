@@ -1,0 +1,10 @@
+---
+import { tags, type TagId } from '../data/tags';
+const { ids } = Astro.props as { ids: readonly TagId[] };
+---
+<ul class="pills">
+  {ids.map((id) => {
+    const { label, icon: Icon } = tags[id];
+    return <li><a class="pill" href={`/tags/${id}/`}><Icon size={15} aria-hidden="true" />{label}</a></li>;
+  })}
+</ul>

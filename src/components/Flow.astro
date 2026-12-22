@@ -1,0 +1,17 @@
+---
+import Monitor from '@lucide/astro/icons/monitor';
+import Network from '@lucide/astro/icons/network';
+import Shield from '@lucide/astro/icons/shield';
+import Server from '@lucide/astro/icons/server';
+const { apps = true } = Astro.props;
+const list = ['Grafana', 'Prometheus', 'Uptime Kuma', 'Home Assistant', 'Immich', 'Jellyfin', 'GitLab', 'n8n', 'OpenCloud', 'Portainer', 'ntfy', 'Homepage', 'Obsidian sync'];
+---
+<figure class="flow">
+  <ol>
+    <li><Monitor size={26} aria-hidden="true" /><strong>My device</strong><p>At home, or away through Tailscale</p></li>
+    <li><Network size={26} aria-hidden="true" /><strong>AdGuard Home</strong><p>Turns an app's name into the server's address</p></li>
+    <li><Shield size={26} aria-hidden="true" /><strong>Nginx Proxy Manager</strong><p>Adds HTTPS and picks the right app</p></li>
+    <li><Server size={26} aria-hidden="true" /><strong>The app</strong><p>One of 13, each in its own container</p></li>
+  </ol>
+  {apps && <ul class="pills">{list.map((a) => <li class="pill">{a}</li>)}</ul>}
+</figure>

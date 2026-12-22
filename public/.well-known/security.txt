@@ -1,0 +1,4 @@
+Contact: https://nathanpatrick.net/about/
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://nathanpatrick.net/.well-known/security.txt

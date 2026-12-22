@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import Cap from '@lucide/astro/icons/graduation-cap';
+import Page from '../layouts/Page.astro';
+import Job from '../components/Job.astro';
+import Resume from '../components/Resume.astro';
+import { tagIds, tags, type TagId } from '../data/tags';
+const jobs = (await getCollection('jobs')).sort((a, b) => a.data.order - b.data.order);
+const tools = (await getCollection('tools')).sort((a, b) => tagIds.indexOf(a.id as TagId) - tagIds.indexOf(b.id as TagId));
+---
+<Page title="Experience" description="Nathan Patrick's work in cybersecurity, infrastructure and cloud, plus the tools he has worked with.">
+  <h1>Experience</h1>
+  <div class="actions"><Resume /></div>
+  <section class="block"><h2 id="work">Work</h2>{jobs.map((job) => <Job job={job} />)}</section>
+
+  <section class="block" id="toolbox">
+    <h2>Toolbox</h2>
+    {tools.map((row) => {
+      const { label, icon: Icon } = tags[row.id as TagId];
+      return (
+        <div class="toolrow">
+          <a href={`/tags/${row.id}/`}><Icon size={18} aria-hidden="true" />{label}</a>
+          <ul class="pills">{row.data.tools.map((tool) => <li class="pill">{tool}</li>)}</ul>
+        </div>
+      );
+    })}
+  </section>
+
+  <section class="block">
+    <h2 id="education">Education</h2>
+    <article class="job">
+      <header><h3 class="ico"><Cap size={16} aria-hidden="true" /><span>B.S. in Information Technology</span></h3><span>May 2025</span></header>
+      <p class="co"><a href="https://www.liberty.edu/">Liberty University</a>, Lynchburg, Virginia</p>
+      <ul>
+        <li>Data networking and security, with a minor in information security.</li>
+        <li>Summa cum laude, 3.85 GPA.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="block plain">
+    <h2 id="security-teams-and-teaching">Security teams and teaching</h2>
+    <ul>
+      <li>Founding member of Liberty's CyberForce team, for the Department of Energy's competition.</li>
+      <li>Blue team at Hack the Building, a full week of hands-on work with live systems.</li>
+      <li>CyberPatriot mentor, teaching high schoolers Linux, Windows and networking.</li>
+      <li>Red team operator at a GenCyber summer camp.</li>
+    </ul>
+  </section>
+</Page>

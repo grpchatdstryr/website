@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import { when } from '../../data/when';
+import Page from '../../layouts/Page.astro';
+import Tags from '../../components/Tags.astro';
+import Flow from '../../components/Flow.astro';
+export async function getStaticPaths() {
+  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((project, i) => ({ params: { id: project.id }, props: { project, next: all[(i + 1) % all.length] } }));
+}
+const { project, next } = Astro.props;
+const { Content } = await render(project);
+const d = project.data;
+---
+<Page title={d.title} description={d.line}>
+  <p class="back"><a href="/projects/">All projects</a></p>
+  <h1>{d.title}</h1>
+  <p class="lead">{d.line}</p>
+  <p class="fresh">Updated {when(d.updated, 'long')}</p>
+  <div class="links">{d.links.map((l, i) => <a class:list={['btn', { main: i === 0 }]} href={l.url}>{l.label}</a>)}</div>
+  {d.diagram ? <Flow /> : <img class="shot" src={d.image} alt={d.alt} width={d.width} height={d.height} />}
+  <div class="prose"><Content /></div>
+  <section class="block">
+    <h2 id="built-with">Built with</h2>
+    <p>{d.tools.join(', ')}</p>
+    <div class="under"><Tags ids={d.tags} /></div>
+  </section>
+  <a class="next" href={`/projects/${next.id}/`}><span class="dim">Next project</span><strong>{next.data.title}</strong></a>
+</Page>

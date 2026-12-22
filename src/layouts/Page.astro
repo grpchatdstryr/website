@@ -1,0 +1,72 @@
+---
+import ArrowUp from '@lucide/astro/icons/arrow-up';
+import Moon from '@lucide/astro/icons/moon';
+import Sun from '@lucide/astro/icons/sun';
+import Menu from '@lucide/astro/icons/menu';
+import Search from '../components/Search.astro';
+import Contact from '../components/Contact.astro';
+import { site, tabs } from '../data/site';
+import '../styles/site.css';
+
+const { title, description = site.description, noindex = false, schema } = Astro.props;
+const path = Astro.url.pathname;
+const full = title ? `${title} | ${site.name}` : site.title;
+const url = new URL(path, Astro.site).href;
+const here = (href: string) => (href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta name="theme-color" content="#1b1c1e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta property="og:image:alt" content="Nathan Patrick, cybersecurity engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <script is:inline src="/theme.js"></script>
+    <script is:inline src="/site.js" defer></script>
+    <script is:inline src="/search.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="me" href="/">{site.name}</a>
+        <nav aria-label="Main">
+          <ul class="tabs">{tabs.map((t) => <li><a href={t.href} aria-current={here(t.href)}>{t.label}</a></li>)}</ul>
+          <details class="menu">
+            <summary><Menu size={20} aria-hidden="true" /><span>Menu</span></summary>
+            <ul>{tabs.map((t) => <li><a href={t.href} aria-current={here(t.href)}>{t.label}</a></li>)}</ul>
+          </details>
+          <Search />
+          <button class="mode" type="button" data-theme-button aria-label="Switch to light mode" hidden><Sun size={20} aria-hidden="true" class="sun" /><Moon size={20} aria-hidden="true" class="moon" /></button>
+        </nav>
+      </div>
+    </header>
+    <main id="content" class="wrap"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <Contact />
+        <ul>
+          <li><a href={site.linkedin} rel="me">LinkedIn</a></li>
+          <li><a href={site.github} rel="me">GitHub</a></li>
+          <li><a href={site.linktree} rel="me">Linktree</a></li>
+        </ul>
+        <button class="btn totop" type="button" data-top hidden><ArrowUp size={16} aria-hidden="true" />Back to top</button>
+      </div>
+    </footer>
+  </body>
+</html>

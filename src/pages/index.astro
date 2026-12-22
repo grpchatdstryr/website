@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import Briefcase from '@lucide/astro/icons/briefcase';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Cap from '@lucide/astro/icons/graduation-cap';
+import Page from '../layouts/Page.astro';
+import Tags from '../components/Tags.astro';
+import Contact from '../components/Contact.astro';
+import Resume from '../components/Resume.astro';
+import Mini from '../components/Mini.astro';
+import Cert from '../components/Cert.astro';
+import { site } from '../data/site';
+import { tagIds } from '../data/tags';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const certs = (await getCollection('certs')).sort((a, b) => a.data.order - b.data.order);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: 'https://nathanpatrick.net/',
+  image: 'https://nathanpatrick.net/img/nathan-patrick.webp',
+  jobTitle: 'Cybersecurity Engineer',
+  worksFor: { '@type': 'Organization', name: 'CloudFit Software', url: 'https://cloudfitsoftware.com/' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Liberty University' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Lynchburg', addressRegion: 'VA', addressCountry: 'US' },
+  sameAs: [site.linkedin, site.github, site.linktree],
+};
+---
+<Page schema={schema}>
+  <section class="hero">
+          <h1>Nathan Patrick</h1>
+      <p class="lead">I'm a cybersecurity engineer. After hours I build free tools and run a homelab that's on its third version.</p>
+    <div class="rest">
+      <dl class="props">
+        <div><dt><Briefcase size={17} aria-hidden="true" />Works at</dt><dd>CloudFit Software</dd></div>
+        <div><dt><MapPin size={17} aria-hidden="true" />Based in</dt><dd>Lynchburg, Virginia</dd></div>
+        <div><dt><Cap size={17} aria-hidden="true" />Studied</dt><dd>Data networking and security, Liberty University</dd></div>
+      </dl>
+      <div class="actions"><Contact /><Resume /></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2 id="projects">Projects</h2><a href="/projects/">All projects</a></div>
+    <ul class="minis">{projects.map((project) => <Mini project={project} />)}</ul>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2 id="what-i-work-with">What I work with</h2><a href="/experience/#toolbox">All tools</a></div>
+    <Tags ids={tagIds} />
+  </section>
+
+  <section class="block">
+    <h2 id="certifications">Certifications</h2>
+    <ul class="rows">{certs.map((cert) => <Cert cert={cert} />)}</ul>
+  </section>
+
+  <section class="block">
+    <h2 id="away-from-the-keyboard">Away from the keyboard</h2>
+    <p>Nine years of competitive trumpet, a drone license, and a 3D printer. <a href="/about/">More about me</a></p>
+  </section>
+</Page>

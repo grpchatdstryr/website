@@ -1,0 +1,25 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Job from '../../components/Job.astro';
+import Mini from '../../components/Mini.astro';
+import Cert from '../../components/Cert.astro';
+import { tagIds, tags } from '../../data/tags';
+export const getStaticPaths = () => tagIds.map((tag) => ({ params: { tag } }));
+const { tag } = Astro.params;
+const has = (e: any) => e.data.tags.includes(tag);
+const byOrder = (a: any, b: any) => a.data.order - b.data.order;
+const projects = (await getCollection('projects', has)).sort(byOrder);
+const jobs = (await getCollection('jobs', has)).sort(byOrder);
+const certs = (await getCollection('certs', has)).sort(byOrder);
+const tools = await getEntry('tools', tag);
+const { label } = tags[tag];
+---
+<Page title={label} description={`Nathan Patrick's ${label.toLowerCase()} work: jobs, projects, certifications and tools.`}>
+  <h1>{label}</h1>
+  <p class="lead">Everything on this site tagged {label.toLowerCase()}.</p>
+  {tools && <section class="block"><h2 id="tools">Tools</h2><ul class="pills">{tools.data.tools.map((t: string) => <li class="pill">{t}</li>)}</ul></section>}
+  {projects.length > 0 && <section class="block"><h2 id="projects">Projects</h2><ul class="minis">{projects.map((project) => <Mini project={project} />)}</ul></section>}
+  {jobs.length > 0 && <section class="block"><h2 id="work">Work</h2>{jobs.map((job) => <Job job={job} />)}</section>}
+  {certs.length > 0 && <section class="block"><h2 id="certifications">Certifications</h2><ul class="rows">{certs.map((cert) => <Cert cert={cert} />)}</ul></section>}
+</Page>
