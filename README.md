@@ -38,10 +38,13 @@ the pdf is made from the `/resume/` page, which reads the same files as the site
 after changing a job, cert or tool: `npm run dev`, open http://localhost:4321/resume/ in chrome,
 print, save as pdf over `public/nathan-patrick-resume.pdf`. turn off "headers and footers".
 
-## deploy (cloudflare pages)
+## deploy (cloudflare workers)
 
-- build command: `npm run prelaunch` (an unfinished site refuses to deploy)
-- output folder: `dist`
+cloudflare builds and deploys on every push to `main`.
+
+- build command: `npm run check` while testing. switch to `npm run prelaunch` for the real domain (an unfinished site refuses to deploy)
+- deploy command: `npx wrangler deploy`
+- `wrangler.jsonc` says what to serve. its `name` must match the project name in cloudflare
 - node version comes from `.node-version`
 - `public/_headers` holds the security headers, `public/_redirects` sends old addresses to new pages
 
