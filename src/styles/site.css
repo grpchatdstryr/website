@@ -8,31 +8,30 @@
 /* ---------- colors ---------- */
 
 :root {
+  /* one family of cool grays, one blue. amber is only for unfinished bits */
   color-scheme: dark;
-  --bg: #1b1c1e;
-  --raised: #27292d;
-  --soft: #232528;
-  --line: #34373c;
-  --ink: #e6e7e9;
-  --dim: #a4a9b1;
-  --faint: #5d626a;
+  --bg: #1a1c20;
+  --raised: #25282e;
+  --line: #353a42;
+  --faint: #5f6671;
+  --dim: #a3aab5;
+  --ink: #e6e8ec;
   --blue: #82b4ff;
-  --blue-tint: #222d3d;
   --draft: #f0c36b;
+  /* mixed from the ones above, so they follow along */
+  --blue-tint: color-mix(in srgb, var(--blue) 12%, var(--bg));
   --wash: color-mix(in srgb, var(--ink) 4%, transparent); /* hover on rows */
   --col: 8.75rem; /* where the second column starts, so text lines up down the page */
 }
 :root[data-mode='light'] {
   color-scheme: light;
-  --bg: #fcfcfb;
-  --raised: #eff1f3;
-  --soft: #f4f5f6;
-  --line: #dfe2e5;
-  --ink: #1d1f22;
-  --dim: #5b616a;
-  --faint: #a3a9b1;
-  --blue: #1b5fc9;
-  --blue-tint: #e8f0fc;
+  --bg: #fbfcfd;
+  --raised: #eef1f5;
+  --line: #dce1e8;
+  --faint: #9ba3af;
+  --dim: #59616d;
+  --ink: #1a1c20;
+  --blue: #1d56b3; /* same blue as the resume */
   --draft: #875800;
 }
 @media (max-width: 34rem) { :root { --col: 7.75rem; } }
@@ -80,8 +79,8 @@ a:hover, .btn:hover { text-decoration-color: currentColor; }
 .copy .yes, .copy.done .no { display: none; }
 .copy.done .yes { display: block; }
 
-.next { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 3rem -.9rem 0; padding: .9rem; border-radius: 10px; color: var(--ink); text-decoration: none; background: var(--soft); }
-.next:hover { background: var(--raised); }
+.next { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 3rem -.9rem 0; padding: .9rem; border-radius: 10px; color: var(--ink); text-decoration: none; background: var(--raised); }
+.next:hover { background: var(--line); }
 .next:hover strong { color: var(--blue); }
 
 /* ---------- top bar ---------- */
@@ -110,7 +109,7 @@ a:hover, .btn:hover { text-decoration-color: currentColor; }
 .mode .moon, [data-mode='light'] .mode .sun { display: none; }
 [data-mode='light'] .mode .moon { display: block; }
 
-.find { display: flex; align-items: center; gap: .45rem; height: 2.1rem; margin-left: .4rem; padding: 0 .4rem 0 .6rem; font: inherit; font-size: .9rem; color: var(--dim); background: var(--soft); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.find { display: flex; align-items: center; gap: .45rem; height: 2.1rem; margin-left: .4rem; padding: 0 .4rem 0 .6rem; font: inherit; font-size: .9rem; color: var(--dim); background: var(--raised); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
 .find:hover { color: var(--ink); border-color: var(--faint); }
 .find kbd { font: inherit; font-size: .8rem; line-height: 1; border: 1px solid var(--line); border-radius: 4px; padding: .15rem .35rem; margin-left: .5rem; }
 

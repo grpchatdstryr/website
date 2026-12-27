@@ -35,7 +35,7 @@ writeFileSync(join(out, 'index.html'), `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Nathan Patrick website</title>
 <meta name="claude:search" content="A working preview of a personal portfolio website: home, experience, projects, certifications and about pages, with write-ups for each project. Simple, one narrow column, dark charcoal by default with a light mode button and blue links, in the style of a markdown note.">
-<meta name="theme-color" content="#1b1c1e">
+<meta name="theme-color" content="#1a1c20">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>${css.replaceAll('/fonts/', 'fonts/')}
 [data-page][hidden] { display: none; }

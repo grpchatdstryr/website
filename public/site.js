@@ -31,7 +31,7 @@ const themeButton = document.querySelector('[data-theme-button]');
 const showTheme = () => {
   const light = document.documentElement.dataset.mode === 'light';
   themeButton.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f7f8f9' : '#1b1c1e');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#fbfcfd' : '#1a1c20');
 };
 themeButton.addEventListener('click', () => {
   const light = document.documentElement.dataset.mode !== 'light';
